@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.controller.MainController"
+      spacing="10" prefWidth="920" prefHeight="600">
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Барааны бүртгэл" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="userLabel" style="-fx-font-size: 13px;"/>
+        <Button text="Тайлан" onAction="#handleReport"/>
+        <Button text="Гарах" onAction="#handleLogout"/>
+    </HBox>
+
+    <Separator/>
+
+    <GridPane hgap="10" vgap="8">
+        <Label text="Нэр:"          GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="nameField" promptText="Барааны нэр" prefWidth="200"
+                                     GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Ангилал:"      GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="categoryCombo" prefWidth="200"
+                                     GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+        <Label text="Үнэ:"          GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="priceField" promptText="0"
+                                     GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Нийлүүлэгч:"   GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="supplierCombo" prefWidth="200"
+                                     GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <Label text="Тоо хэмжээ:"   GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="quantityField" promptText="0"
+                                     GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Хугацаа:"      GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <DatePicker fx:id="expiryPicker" prefWidth="200"
+                                     GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+        <Label text="Бага үлдэгдэл:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="lowStockField" promptText="10"
+                                     GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Нэмэх"     onAction="#handleAdd"/>
+        <Button text="Засах"     onAction="#handleUpdate"/>
+        <Button text="Устгах"    onAction="#handleDelete"/>
+        <Button text="Цэвэрлэх"  onAction="#handleClear"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="messageLabel"/>
+    </HBox>
+    <!-- Хайлт ба шүүлт -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Хайх:"/>
+        <TextField fx:id="searchField" promptText="Барааны нэрээр хайх" prefWidth="220"/>
+        <Label text="Ангилал:"/>
+        <ComboBox fx:id="filterCategoryCombo" prefWidth="180"/>
+        <Button text="Шүүлт цэвэрлэх" onAction="#handleClearFilter"/>
+    </HBox>
+
+    <Label text="Тэмдэглэгээ: улаан мөр = хугацаа дууссан, шар мөр = 7 хоногт дуусна, улаан тоо = бага үлдэгдэл"
+           style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+           <!-- Агуулах: сонгосон бараанд бараа ирэх / гарах -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Агуулах (сонгосон бараа):" style="-fx-font-weight: bold;"/>
+        <Label text="Тоо:"/>
+        <TextField fx:id="movementQtyField" promptText="0" prefWidth="80"/>
+        <TextField fx:id="movementNoteField" promptText="Тэмдэглэл (заавал биш)" prefWidth="180"/>
+        <Button text="Бараа нэмэгдсэн (+)"  onAction="#handleStockIn"/>
+        <Button text="Бараа хасагдсан (−)" onAction="#handleStockOut"/>
+    </HBox>
+
+    <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"       text="ID"         prefWidth="40"/>
+            <TableColumn fx:id="colName"     text="Нэр"        prefWidth="170"/>
+            <TableColumn fx:id="colCategory" text="Ангилал"    prefWidth="140"/>
+            <TableColumn fx:id="colPrice"    text="Үнэ"        prefWidth="90"/>
+            <TableColumn fx:id="colQuantity" text="Тоо"        prefWidth="70"/>
+            <TableColumn fx:id="colExpiry"   text="Хугацаа"    prefWidth="110"/>
+            <TableColumn fx:id="colSupplier" text="Нийлүүлэгч" prefWidth="150"/>
+        </columns>
+    </TableView>
+</VBox>
